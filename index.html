@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Calculadora de derivadas</title>
+  <meta name="claude:search" content="Calculadora de derivadas de Cálculo I que mostra o passo a passo de cada regra (soma, produto, quociente, potência, cadeia). Digite uma função em x, veja a derivada simplificada e o gráfico de f(x) e f'(x). Visual de caderno quadriculado.">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="etiqueta">Cálculo I</p>
+      <h1>Calculadora de derivadas</h1>
+      <p class="intro">Digite uma função de <b>x</b> e veja a derivada com cada regra explicada, como num caderno.</p>
+    </header>
+
+    <!-- Formulário: o usuário escreve a função aqui -->
+    <form id="formulario" autocomplete="off">
+      <label for="entrada">f(x) =</label>
+      <div class="linha-entrada">
+        <input id="entrada" type="text" value="x^2 * sin(x)" spellcheck="false" aria-describedby="ajuda">
+        <button type="submit">Derivar</button>
+      </div>
+      <p id="ajuda" class="ajuda">Use <code>^</code> para potência, <code>*</code> para vezes e <code>/</code> para dividir. Funções: sin, cos, tan, ln, exp, sqrt, arctan. Constantes: e, pi.</p>
+      <div class="exemplos" id="exemplos" aria-label="Exemplos"></div>
+    </form>
+
+    <p id="erro" class="erro" role="alert" hidden></p>
+
+    <!-- Resultado: preenchido pelo script.js -->
+    <section id="resultado" aria-live="polite">
+      <div class="cartao-resposta">
+        <p class="rotulo">f(x)</p>
+        <p class="formula" id="saida-f"></p>
+        <p class="rotulo">f′(x)</p>
+        <p class="formula destaque" id="saida-df"></p>
+      </div>
+
+      <h2>Passo a passo</h2>
+      <ol id="passos" class="passos"></ol>
+
+      <h2>Gráfico</h2>
+      <canvas id="grafico" width="640" height="320" role="img" aria-label="Gráfico de f(x) e de f'(x)"></canvas>
+      <div class="legenda">
+        <span><i class="traco azul"></i> f(x)</span>
+        <span><i class="traco vermelho"></i> f′(x)</span>
+      </div>
+
+      <h2>Conferindo num ponto</h2>
+      <div class="conferir">
+        <label for="ponto">Em x =</label>
+        <input id="ponto" type="number" value="1" step="0.5">
+        <p id="conferencia"></p>
+      </div>
+    </section>
+
+    <footer>Feito com HTML, CSS e JavaScript puros. Projeto de portfólio de Caio Moulin.</footer>
+  </main>
+
+  <script src="derivadas.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
