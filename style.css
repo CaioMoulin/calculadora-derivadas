@@ -1,0 +1,102 @@
+/* =====================================================
+   style.css — a aparência da página.
+   Tema: caderno quadriculado com tinta azul.
+   As cores ficam em "variáveis" no :root, assim o modo
+   escuro só precisa trocar os valores.
+   ===================================================== */
+:root {
+  --fundo: #f6f7f2;        /* papel */
+  --quadro: #dfe5e0;       /* linhas do quadriculado */
+  --cartao: #ffffff;
+  --texto: #1d2733;
+  --suave: #5b6876;
+  --tinta: #1f4fd8;        /* azul principal */
+  --tinta-fundo: #e6edff;
+  --margem: #d8453b;       /* vermelho de margem de caderno */
+  --borda: #cfd6dc;
+  --fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte-titulo: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --fonte-conta: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #131a22; --quadro: #1c2631; --cartao: #1a232e; --texto: #e6ebf0; --suave: #93a1b0;
+    --tinta: #7ea2ff; --tinta-fundo: #22304f; --margem: #ff7d72; --borda: #2c3846; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fundo: #131a22; --quadro: #1c2631; --cartao: #1a232e; --texto: #e6ebf0; --suave: #93a1b0;
+  --tinta: #7ea2ff; --tinta-fundo: #22304f; --margem: #ff7d72; --borda: #2c3846; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: var(--fundo);
+  /* quadriculado feito só com CSS */
+  background-image:
+    linear-gradient(var(--quadro) 1px, transparent 1px),
+    linear-gradient(90deg, var(--quadro) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  line-height: 1.55;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-block: 2rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.etiqueta { margin: 0; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--margem); font-weight: 600; }
+h1 { font-family: var(--fonte-titulo); font-size: clamp(1.8rem, 6vw, 2.6rem); margin: .2rem 0 .4rem; text-wrap: balance; }
+h2 { font-family: var(--fonte-titulo); font-size: 1.25rem; margin: 2rem 0 .75rem; }
+.intro { margin: 0 0 1.5rem; color: var(--suave); }
+
+form { background: var(--cartao); border: 1px solid var(--borda); border-left: 4px solid var(--margem); border-radius: 6px; padding: 1rem; }
+label { font-family: var(--fonte-conta); font-weight: 600; }
+.linha-entrada { display: flex; gap: .5rem; margin-top: .4rem; flex-wrap: wrap; }
+input[type="text"], input[type="number"] {
+  font: inherit; font-family: var(--fonte-conta); font-size: 1.05rem; color: var(--texto);
+  background: var(--fundo); border: 1px solid var(--borda); border-radius: 6px; padding: .6rem .75rem;
+}
+#entrada { flex: 1 1 14rem; min-width: 0; }
+button, .exemplos button {
+  font: inherit; cursor: pointer; border-radius: 6px;
+}
+button[type="submit"] { background: var(--tinta); color: #fff; border: 0; padding: .6rem 1.2rem; font-weight: 600; }
+:root[data-theme="dark"] button[type="submit"] { color: #0c1220; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) button[type="submit"] { color: #0c1220; } }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.ajuda { font-size: .85rem; color: var(--suave); margin: .6rem 0 .4rem; }
+code { font-family: var(--fonte-conta); background: var(--tinta-fundo); padding: 0 .3em; border-radius: 3px; }
+.exemplos { display: flex; flex-wrap: wrap; gap: .4rem; }
+.exemplos button { background: var(--tinta-fundo); color: var(--tinta); border: 1px solid transparent; padding: .25rem .6rem; font-family: var(--fonte-conta); font-size: .85rem; }
+.exemplos button:hover { border-color: var(--tinta); }
+
+.erro { background: #fde8e6; color: #8a1d14; border: 1px solid #f2b5af; border-radius: 6px; padding: .7rem 1rem; margin-top: 1rem; }
+:root[data-theme="dark"] .erro { background: #3a1d1b; color: #ffb3ab; border-color: #6b2f2a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .erro { background: #3a1d1b; color: #ffb3ab; border-color: #6b2f2a; } }
+
+.cartao-resposta { background: var(--cartao); border: 1px solid var(--borda); border-radius: 6px; padding: 1rem 1.25rem; margin-top: 1.25rem; }
+.rotulo { margin: 0; font-size: .8rem; color: var(--suave); font-family: var(--fonte-conta); }
+.formula { margin: 0 0 .8rem; font-family: var(--fonte-conta); font-size: 1.15rem; overflow-x: auto; }
+.formula.destaque { color: var(--tinta); font-size: 1.4rem; font-weight: 700; margin-bottom: 0; }
+
+.passos { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; counter-reset: passo; }
+.passos li { counter-increment: passo; background: var(--cartao); border: 1px solid var(--borda); border-radius: 6px; padding: .7rem 1rem .7rem 3rem; position: relative; }
+.passos li::before { content: counter(passo); position: absolute; left: .8rem; top: .7rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--tinta); color: var(--cartao); font-weight: 700; font-size: .85rem; display: grid; place-items: center; }
+.passos strong { display: block; font-family: var(--fonte-titulo); }
+.passos span { font-family: var(--fonte-conta); font-size: .92rem; color: var(--suave); overflow-wrap: anywhere; }
+
+canvas { width: 100%; height: auto; background: var(--cartao); border: 1px solid var(--borda); border-radius: 6px; display: block; }
+.legenda { display: flex; gap: 1.2rem; font-size: .9rem; margin-top: .4rem; }
+.traco { display: inline-block; width: 1.6rem; height: 3px; vertical-align: middle; margin-right: .3rem; }
+.traco.azul { background: var(--tinta); }
+.traco.vermelho { background: var(--margem); }
+
+.conferir { background: var(--cartao); border: 1px solid var(--borda); border-radius: 6px; padding: 1rem; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.conferir input { width: 6rem; }
+.conferir p { margin: 0; flex: 1 1 100%; font-family: var(--fonte-conta); font-size: .92rem; overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; font-size: .85rem; color: var(--suave); }
